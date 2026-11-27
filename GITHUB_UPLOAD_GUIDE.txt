@@ -1,0 +1,21 @@
+MTM TRAINING & CONSULTANCY — GITHUB UPLOAD
+
+This package contains the existing MTM Telegram Mini App frontend and setup files.
+
+UPLOAD:
+1. Extract this ZIP on your phone or computer.
+2. Open GitHub and create/open your MTM repository.
+3. Upload the extracted files and folders, keeping their folder structure.
+4. Commit the files.
+
+IMPORTANT:
+- This package does NOT include your existing bot.py/backend source code.
+- Keep your existing Python bot/backend in the repository.
+- The Mini App expects these backend routes:
+    GET  /api/services
+    GET  /api/me
+    POST /api/register
+- The Flask app should serve frontend/dist/index.html at /.
+- Configure the environment variables from .env.example in your hosting provider.
+- Do not upload .env, bot tokens, passwords, or database files to GitHub.
+- Payment confirmation and student activation must remain on the trusted backend/admin workflow.
