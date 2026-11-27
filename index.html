@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173f70">
+<title>MTM Training & Consultancy</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--blue:#245b91;--dark:#173f70;--gold:#e5ad43;--bg:#f3f6fa;--muted:#68788b;--line:#e1e8f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#1b2938;font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,#142f52,#286aa4);color:white;padding:22px 18px 27px;border-radius:0 0 22px 22px}
+header .top{display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-weight:800;letter-spacing:.4px}.pill{background:#ffffff24;padding:7px 10px;border-radius:20px;font-size:11px}
+h1{font-size:23px;margin:15px 0 5px;line-height:1.2}header p{margin:0;color:#dce9f7;font-size:13px}
+main{max-width:760px;margin:auto;padding:16px 14px 88px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:-9px}
+.stat,.panel,.item{background:white;border:1px solid var(--line);border-radius:14px;padding:13px;box-shadow:0 2px 8px #1d35570a}
+.stat b{display:block;font-size:17px;color:var(--dark)}.stat span{font-size:11px;color:var(--muted)}
+nav{display:flex;gap:7px;overflow:auto;margin:18px 0 14px;padding-bottom:3px}nav button{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:22px;padding:9px 13px;color:#40536a}
+nav button.active,.primary{background:var(--blue);color:white;border-color:var(--blue)}
+h2{font-size:18px;margin:14px 0 10px}h3{font-size:16px;margin:5px 0}.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.item h3{margin:6px 0}.price{color:var(--blue);font-weight:750}.tag{display:inline-block;background:#edf3fa;color:#245b91;padding:4px 8px;border-radius:20px;font-size:11px;margin:3px 3px 3px 0}
+button{cursor:pointer;font:inherit}.primary,.secondary{border-radius:10px;padding:10px 13px;border:1px solid var(--line);font-weight:650}.secondary{background:white;color:var(--dark)}
+input,select,textarea{width:100%;padding:11px;border:1px solid #d5dfeb;border-radius:9px;background:white;font:inherit;margin:5px 0 12px;color:#1b2938}
+label{font-size:13px;font-weight:650;color:#40536a}form{max-width:560px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hidden{display:none}.notice{background:#fff8e6;border:1px solid #f1dfae;padding:11px;border-radius:10px;color:#66511e;font-size:12px;margin:12px 0}
+footer{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;border-top:1px solid var(--line);padding:10px;text-align:center;color:var(--muted);font-size:11px}
+.empty{padding:24px;text-align:center;color:var(--muted);background:white;border-radius:12px;border:1px dashed var(--line)}
+.welcome{background:#eef4fb;border:1px solid #dce8f5;border-radius:13px;padding:13px;margin:12px 0}.wide{width:100%}.status{font-weight:700}.gold{color:#9b6a0b}
+@media(max-width:420px){.stats{gap:6px}.stat{padding:10px}.stat b{font-size:15px}.row{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><div class="top"><strong class="brand">📘 MTM TRAINING</strong><span class="pill">ETHIOPIA</span></div>
+<h1>Build your skills. Grow your business.</h1><p>Practical accounting training, consultancy and pre-audit support.</p></header>
+<main>
+<div class="stats">
+<div class="stat"><b>3</b><span>Core services</span></div>
+<div class="stat"><b>15%</b><span>VAT rate</span></div>
+<div class="stat"><b>30 days</b><span>Access period</span></div>
+</div>
+<div class="welcome" id="welcome"><strong>Welcome to MTM</strong><div class="muted">Explore our services and register securely through Telegram.</div></div>
+<nav id="tabs">
+<button class="active" data-tab="home">Home</button><button data-tab="services">Services</button><button data-tab="register">Register</button><button data-tab="account">My account</button><button data-tab="contact">Contact</button><button data-tab="admin">Admin</button>
+</nav>
+<section id="home">
+<h2>Welcome to MTM Training & Consultancy</h2>
+<p class="muted">We support students, professionals and businesses with practical financial knowledge and advisory services.</p>
+<div class="grid">
+<article class="item"><span class="tag">Learning</span><h3>Practical Accounting Training</h3><p class="muted">From bookkeeping fundamentals to financial reporting, tax compliance and financial management.</p><button class="secondary" onclick="go('services')">Explore training</button></article>
+<article class="item"><span class="tag">Business support</span><h3>Consultancy</h3><p class="muted">Tax advice, business plans, feasibility studies, IFRS and outsourced finance support.</p><button class="secondary" onclick="go('services')">View consultancy</button></article>
+<article class="item"><span class="tag">Financial review</span><h3>Pre-audit Services</h3><p class="muted">Prepare financial records and organize documents before an audit.</p><button class="secondary" onclick="go('services')">View pre-audit</button></article>
+</div>
+<div class="notice">To register, open this Mini App from the official MTM Telegram bot. Telegram sign-in is required.</div>
+</section>
+<section id="services" class="hidden">
+<h2>Our services & prices</h2><p class="muted">Prices are in Ethiopian Birr (ETB), including 15% VAT.</p>
+<div class="grid" id="serviceCards">
+<article class="item"><span class="tag">Training</span><h3>Practical Accounting Training</h3><p class="muted">Beginner, intermediate and advanced practical accounting programs.</p><div class="price">ETB 4,600</div><p class="muted">Subtotal 4,000 + VAT 600</p><button class="primary wide" onclick="choose('training')">Register for training</button></article>
+<article class="item"><span class="tag">Consultancy</span><h3>Business & Tax Consultancy</h3><p class="muted">Tax compliance, business plans, feasibility studies, investment and IFRS support.</p><div class="price">ETB 6,900</div><p class="muted">Subtotal 6,000 + VAT 900</p><button class="primary wide" onclick="choose('consultancy')">Request consultancy</button></article>
+<article class="item"><span class="tag">Pre-audit</span><h3>Pre-audit & Financial Review</h3><p class="muted">Audit preparation, document organization and preliminary financial-record review.</p><div class="price">ETB 6,900</div><p class="muted">Subtotal 6,000 + VAT 900</p><button class="primary wide" onclick="choose('audit')">Request pre-audit</button></article>
+</div>
+</section>
+<section id="register" class="hidden">
+<h2>Student registration</h2><p class="muted">Choose a service and enter your phone number. Payment instructions will be sent to your Telegram chat.</p>
+<div class="notice">Please start the MTM Telegram bot before submitting. Your Telegram account is used to identify your registration.</div>
+<form id="registrationForm">
+<label>Full name</label><input id="studentName" name="name" required placeholder="Enter your full name">
+<label>Phone number</label><input id="phone" name="phone" required inputmode="tel" placeholder="+251 9...">
+<label>Select service</label><select id="service" name="service" required><option value="training">Practical Accounting Training — ETB 4,600</option><option value="consultancy">Consultancy — ETB 6,900</option><option value="audit">Pre-audit — ETB 6,900</option></select>
+<button class="primary" type="submit">Continue to payment instructions</button>
+<p id="registerMessage" class="muted" role="status"></p>
+</form>
+</section>
+<section id="account" class="hidden">
+<h2>My student account</h2><p class="muted">Your account and payment status.</p>
+<div id="accountDetails" class="panel"><p class="muted">Loading your Telegram account…</p></div>
+<button class="secondary" onclick="loadAccount()">Refresh account</button>
+</section>
+<section id="contact" class="hidden">
+<h2>Contact MTM</h2>
+<div class="panel"><h3>We are ready to help</h3><p class="muted">For registration, payments and service questions, contact the MTM team.</p>
+<p><strong>Telegram:</strong> @mtaccountant / @mtmtraining</p><p><strong>Phone:</strong> 0949909390</p>
+<button class="primary" onclick="openTelegram()">Open Telegram contact</button></div>
+</section>
+<section id="admin" class="hidden">
+<h2>Admin management</h2><div class="notice">Administrative actions are managed securely by the authorized administrator through the Telegram bot. This page does not expose student records or admin controls publicly.</div>
+<div class="panel"><h3>Available bot commands</h3><p class="muted"><b>/stats</b> — student statistics</p><p class="muted"><b>/subscribers</b> — active students</p><p class="muted"><b>/pending</b> — pending payments</p><p class="muted"><b>/expiring</b> — subscriptions expiring soon</p><p class="muted"><b>/extend [name or Telegram ID]</b> — extend access</p><p class="muted"><b>/remove [name or Telegram ID]</b> — remove a student</p><p class="muted"><b>/broadcast [message]</b> — send a message to students</p></div>
+</section>
+</main><footer>MTM Training & Consultancy · Learn • Advise • Grow</footer>
+<script>
+const tg=window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();if(tg.initDataUnsafe?.user?.first_name){document.getElementById("welcome").innerHTML="<strong>Welcome, "+escapeHtml(tg.initDataUnsafe.user.first_name)+" 👋</strong><div class='muted'>Your MTM learning and business support hub.</div>";}}
+const API="";
+function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function go(id){document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");if(id==="account")loadAccount();}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.tab)));
+window.go=go;
+function choose(id){document.getElementById("service").value=id;go("register");}
+window.choose=choose;
+function authHeaders(){return {"Content-Type":"application/json","X-Telegram-Init-Data":tg?.initData||""};}
+async function loadAccount(){
+ const el=document.getElementById("accountDetails");
+ if(!tg?.initData){el.innerHTML="<p class='status gold'>Open this app inside Telegram to view your account.</p>";return;}
+ el.innerHTML="<p class='muted'>Loading account…</p>";
+ try{const r=await fetch(API+"/api/me",{headers:authHeaders()});const d=await r.json();if(!r.ok)throw new Error(d.error||"Could not load account.");
+ if(!d.student){el.innerHTML="<h3>"+escapeHtml(d.user?.name||"Student")+"</h3><p class='muted'>No registration found yet.</p><button class='primary' onclick=\"go('register')\">Register now</button>";return;}
+ const s=d.student;el.innerHTML="<h3>"+escapeHtml(s.name||d.user?.name||"Student")+"</h3><p>Service: <b>"+escapeHtml(s.service||"training")+"</b></p><p>Payment status: <span class='status'>"+escapeHtml(s.status||"pending")+"</span></p><p>Access expires: "+escapeHtml(s.expires_at||"Not activated yet")+"</p>";
+ }catch(e){el.innerHTML="<p class='status gold'>"+escapeHtml(e.message)+"</p>";}
+}
+document.getElementById("registrationForm").addEventListener("submit",async e=>{
+ e.preventDefault();const msg=document.getElementById("registerMessage"),btn=e.submitter;const payload={phone:document.getElementById("phone").value.trim(),service:document.getElementById("service").value};
+ if(!tg?.initData){msg.textContent="Open the Mini App from the MTM Telegram bot before registering.";return;}
+ btn.disabled=true;btn.textContent="Submitting…";msg.textContent="";
+ try{const r=await fetch(API+"/api/register",{method:"POST",headers:authHeaders(),body:JSON.stringify(payload)});const d=await r.json();if(!r.ok)throw new Error(d.error||"Registration failed.");msg.textContent=d.message||"Registration submitted. Check your Telegram chat for payment instructions.";msg.className="status";e.target.reset();}
+ catch(err){msg.textContent=err.message;msg.className="status gold";}
+ finally{btn.disabled=false;btn.textContent="Continue to payment instructions";}
+});
+function openTelegram(){if(tg?.openTelegramLink)tg.openTelegramLink("https://t.me/mtaccountant");else location.href="https://t.me/mtaccountant";}
+window.openTelegram=openTelegram;
+</script></body></html>
